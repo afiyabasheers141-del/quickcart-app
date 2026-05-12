@@ -1,7 +1,7 @@
 import ProductCard from './ProductCard'
 import './ProductList.css'
 
-function ProductList({ products, onAddToCart }) {
+function ProductList({ products }) {
   return (
     <section className="product-list-section">
       <h2>Available Products</h2>
@@ -10,7 +10,6 @@ function ProductList({ products, onAddToCart }) {
           <ProductCard
             key={product.id}
             product={product}
-            onAddToCart={onAddToCart}
           />
         ))}
       </div>
