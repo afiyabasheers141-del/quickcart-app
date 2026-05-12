@@ -15,6 +15,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
 }
 
 .logo {
@@ -26,15 +34,59 @@
   gap: 0.5rem;
 }
 
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.search-input {
+  min-width: 240px;
+  flex: 1;
+  max-width: 420px;
+  border-radius: 999px;
+  padding: 0.85rem 1rem;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.search-input::placeholder {
+  color: rgba(31, 41, 55, 0.65);
+}
+
 .cart-button {
   position: relative;
   background-color: transparent;
   color: white;
-  font-size: 1.5rem;
-  padding: 0.5rem 1rem;
+  font-size: 1.25rem;
+  padding: 0.65rem 1rem;
   border: 2px solid white;
-  border-radius: 8px;
-  display: flex;
+  border-radius: 999px;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   transition: all 0.3s ease;
@@ -42,12 +94,12 @@
 
 .cart-button:hover {
   background-color: rgba(255, 255, 255, 0.1);
-  transform: scale(1.05);
+  transform: scale(1.02);
 }
 
 .cart-icon {
   display: inline-block;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
 }
 
 .cart-badge {
@@ -67,17 +119,34 @@
   border: 2px solid white;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
 @media (max-width: 768px) {
-  .header {
-    padding: 0.75rem 0;
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .logo {
-    font-size: 1.4rem;
+  .brand-group {
+    justify-content: space-between;
+    width: 100%;
   }
 
-  .cart-button {
-    padding: 0.4rem 0.8rem;
-    font-size: 1.2rem;
+  .header-actions {
+    width: 100%;
+  }
+
+  .search-input {
+    width: 100%;
+    max-width: none;
   }
 }
